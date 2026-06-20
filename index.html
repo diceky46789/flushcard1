@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>英単語・熟語・コロケーション単語帳</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <h1>英単語帳</h1>
+      <p id="statusLine">CSVを追加して学習を始めてください</p>
+    </div>
+    <button id="settingsBtn" class="ghost">設定</button>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="practice">練習</button>
+    <button class="tab" data-tab="library">ファイル</button>
+    <button class="tab" data-tab="search">検索</button>
+  </nav>
+
+  <main>
+    <section id="practice" class="panel active">
+      <div class="practice-top">
+        <select id="folderFilter"></select>
+        <select id="deckFilter"></select>
+      </div>
+
+      <div id="card" class="card" tabindex="0">
+        <div class="card-small" id="cardMeta">1 / 4</div>
+        <div class="card-content" id="cardContent">CSVを追加してください</div>
+        <button id="explainBtn" class="explain hidden">解説</button>
+        <div id="explainBox" class="explain-box hidden"></div>
+      </div>
+
+      <div class="progress-row">
+        <span id="problemCounter">0 / 0</span>
+        <input id="problemSlider" type="range" min="0" max="0" value="0">
+      </div>
+
+      <div class="controls">
+        <button id="prevBtn">前へ</button>
+        <button id="speakBtn">音声</button>
+        <button id="nextBtn">次へ</button>
+      </div>
+      <div class="controls">
+        <button id="slideBtn" class="primary">スライドショー開始</button>
+      </div>
+    </section>
+
+    <section id="library" class="panel">
+      <div class="box">
+        <h2>CSV追加</h2>
+        <input id="csvInput" type="file" accept=".csv,text/csv" multiple>
+        <div class="row2">
+          <input id="folderPathInput" type="text" placeholder="例: 医学英語/形成外科/皮弁">
+          <button id="importBtn">追加</button>
+        </div>
+        <button id="templateBtn">CSVテンプレートをダウンロード</button>
+      </div>
+
+      <div class="box">
+        <h2>階層式フォルダ</h2>
+        <div id="tree"></div>
+      </div>
+    </section>
+
+    <section id="search" class="panel">
+      <div class="box">
+        <h2>検索・分類</h2>
+        <input id="searchText" type="search" placeholder="単語、意味、例文、タグで検索">
+        <div class="row2">
+          <select id="posFilter"><option value="">品詞すべて</option></select>
+          <select id="typeFilter"><option value="">分類すべて</option></select>
+        </div>
+        <div id="results"></div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="settingsDialog">
+    <form method="dialog" class="settings">
+      <h2>設定</h2>
+      <label>表示順
+        <select id="orderSetting">
+          <option value="jpFirst">日本語→英語→日本語例文→英語例文</option>
+          <option value="enFirst">英語→日本語→英語例文→日本語例文</option>
+        </select>
+      </label>
+      <label>1枚目の秒数 <input id="sec1" type="number" min="1" value="3"></label>
+      <label>2枚目の秒数 <input id="sec2" type="number" min="1" value="3"></label>
+      <label>3枚目の秒数 <input id="sec3" type="number" min="1" value="5"></label>
+      <label>4枚目の秒数 <input id="sec4" type="number" min="1" value="6"></label>
+      <label>次の問題までの秒数 <input id="gapSec" type="number" min="0" value="1"></label>
+      <label>各カードの音声回数 <input id="voiceRepeat" type="number" min="0" max="5" value="1"></label>
+      <label>英語音声の言語
+        <select id="voiceLang">
+          <option value="en-US">en-US</option>
+          <option value="en-GB">en-GB</option>
+          <option value="en-AU">en-AU</option>
+        </select>
+      </label>
+      <menu>
+        <button value="cancel">閉じる</button>
+        <button id="saveSettings" value="default" class="primary">保存</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
